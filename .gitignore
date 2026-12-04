@@ -1,0 +1,10 @@
+# Raw and processed data (never push heavy CSVs to GitHub)
+data/raw/
+data/processed/
+
+# Secrets and local environment variables
+.env
+
+# Python cache and virtual environment
+__pycache__/
+.venv/
