@@ -23,7 +23,7 @@ CREATE TABLE dim_nace (
 CREATE TABLE dim_enterprise (
   enterprise_number VARCHAR(12) PRIMARY KEY,
   company_name VARCHAR(255) NOT NULL,
-  enterprose_type VARCHAR(50),
+  enterprise_type VARCHAR(50),
   juridical_form VARCHAR(255) NOT NULL,
   start_date  DATE,
   start_year INTEGER
