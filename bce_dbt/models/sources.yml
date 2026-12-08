@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: bce
+    description: "Star-schema tables loaded into PostgreSQL by src/load.py"
+    schema: public
+    tables:
+      - name: dim_location
+      - name: dim_nace
+      - name: dim_enterprise
+      - name: fact_enterprise_activity

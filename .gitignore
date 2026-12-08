@@ -8,3 +8,7 @@ data/processed/
 # Python cache and virtual environment
 __pycache__/
 .venv/
+
+logs/
+.venv/
+logs/

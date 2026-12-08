@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_enterprises_by_municipality
+    description: "Distinct enterprises per municipality (Brussels-Capital)"
+    columns:
+      - name: municipality_fr
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_enterprises_by_type
+    columns:
+      - name: enterprise_type
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_enterprises_by_year
+    columns:
+      - name: start_year
+        data_tests:
+          - unique
+          - not_null
+
+  - name: mart_enterprises_by_nace
+    columns:
+      - name: nace_code
+        data_tests:
+          - unique
+          - not_null
+           
