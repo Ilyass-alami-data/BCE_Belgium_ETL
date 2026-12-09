@@ -1,0 +1,20 @@
+services:
+  airflow:
+    build:
+      context: ..
+      dockerfile: airflow/Dockerfile
+    container_name: bce_airflow
+    command: standalone
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    env_file:
+      - ../.env  
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      DB_HOST: host.docker.internal
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./logs:/opt/airflow/logs
+      - ..:/opt/project
