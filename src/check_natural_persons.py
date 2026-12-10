@@ -8,3 +8,4 @@ with_address = natural["EnterpriseNumber"].isin(address["EntityNumber"])
 
 print(f"Natural persons: {len(natural):,}")
 print(f"...with an address: {with_address.sum():,}")
+
