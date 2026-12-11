@@ -5,3 +5,4 @@ SQLAlchemy==2.1.9
 dbt-core==1.11.17
 dbt-postgres==1.11.0
 azure-storage-blob==12.31.1
+pyodbc==5.5.0
