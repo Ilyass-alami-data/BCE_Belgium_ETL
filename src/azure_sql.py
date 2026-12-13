@@ -32,8 +32,7 @@ def get_azure_sql_engine():
         query={
             "driver": "ODBC Driver 18 for SQL Server",
             "Encrypt": "yes",
-            "TrustServerCertificate": "no",
-            
+            "TrustServerCertificate": "no",            
         }
     )
     return create_engine(url, connect_args={"timeout": 60}, fast_executemany=True)

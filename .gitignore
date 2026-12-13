@@ -13,3 +13,6 @@ logs/
 .venv/
 logs/
 .user.yml
+bce_dbt/target/
+bce_dbt/dbt_packages/
+*.csv

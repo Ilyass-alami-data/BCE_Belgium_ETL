@@ -1,0 +1,100 @@
+{
+    "name": "pl_copy_all_marts",
+    "properties": {
+        "activities": [
+            {
+                "name": "foreach_table",
+                "type": "ForEach",
+                "dependsOn": [],
+                "userProperties": [],
+                "typeProperties": {
+                    "items": {
+                        "value": "@pipeline().parameters.table_list",
+                        "type": "Expression"
+                    },
+                    "isSequential": true,
+                    "activities": [
+                        {
+                            "name": "copy_table_to_sql",
+                            "type": "Copy",
+                            "dependsOn": [],
+                            "policy": {
+                                "timeout": "0.12:00:00",
+                                "retry": 0,
+                                "retryIntervalInSeconds": 30,
+                                "secureOutput": false,
+                                "secureInput": false
+                            },
+                            "userProperties": [],
+                            "typeProperties": {
+                                "source": {
+                                    "type": "DelimitedTextSource",
+                                    "storeSettings": {
+                                        "type": "AzureBlobStorageReadSettings",
+                                        "recursive": true,
+                                        "enablePartitionDiscovery": false
+                                    },
+                                    "formatSettings": {
+                                        "type": "DelimitedTextReadSettings"
+                                    }
+                                },
+                                "sink": {
+                                    "type": "AzureSqlSink",
+                                    "preCopyScript": {
+                                        "value": "IF OBJECT_ID('dbo.adf_@{item()}') IS NOT NULL TRUNCATE TABLE dbo.adf_@{item()};",
+                                        "type": "Expression"
+                                    },
+                                    "writeBehavior": "insert",
+                                    "sqlWriterUseTableLock": false,
+                                    "tableOption": "autoCreate",
+                                    "disableMetricsCollection": false
+                                },
+                                "enableStaging": false,
+                                "translator": {
+                                    "type": "TabularTranslator",
+                                    "typeConversion": true,
+                                    "typeConversionSettings": {
+                                        "allowDataTruncation": true,
+                                        "treatBooleanAsNumber": false
+                                    }
+                                }
+                            },
+                            "inputs": [
+                                {
+                                    "referenceName": "ds_blob_processed_csv",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "file_name": "@{item()}.csv"
+                                    }
+                                }
+                            ],
+                            "outputs": [
+                                {
+                                    "referenceName": "ds_sql_param_table",
+                                    "type": "DatasetReference",
+                                    "parameters": {
+                                        "table_name": "adf_@{item()}"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        ],
+        "parameters": {
+            "table_list": {
+                "type": "array",
+                "defaultValue": [
+                    "dim_enterprise",
+                    "dim_location",
+                    "dim_nace",
+                    "fact_enterprise_activity"
+                ]
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-12-11T16:33:34Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}
